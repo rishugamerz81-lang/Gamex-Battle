@@ -1,0 +1,261 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public competitive player profile without PII for leaderboards and rosters.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "ign": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "ffUid": { "type": "string", "minLength": 5, "maxLength": 16, "pattern": "^[0-9]+$" },
+        "avatarUrl": { "type": "string", "maxLength": 300 },
+        "wins": { "type": "number" },
+        "kills": { "type": "number" },
+        "matchesPlayed": { "type": "number" },
+        "totalEarned": { "type": "number" },
+        "verified": { "type": "boolean" },
+        "banned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "ign", "ffUid", "wins", "kills", "matchesPlayed", "totalEarned", "verified", "banned", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated PII and wallet balances strictly readable/writable by owner or admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "upiId": { "type": "string", "maxLength": 80 },
+        "walletBalance": { "type": "number" },
+        "winningBalance": { "type": "number" },
+        "bonusBalance": { "type": "number" },
+        "kycStatus": { "type": "string", "enum": ["unverified", "pending", "verified", "rejected"] },
+        "twoFactorNote": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "phone", "upiId", "walletBalance", "winningBalance", "bonusBalance", "kycStatus", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin role assignment document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Free Fire esports tournament listing.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "mode": { "type": "string", "enum": ["Solo", "Duo", "Squad"] },
+        "gameType": { "type": "string", "enum": ["Battle Royale", "Clash Squad", "Custom Room"] },
+        "scheduleType": { "type": "string", "enum": ["Daily", "Weekly", "Special"] },
+        "entryType": { "type": "string", "enum": ["Free", "Paid"] },
+        "entryFee": { "type": "number" },
+        "prizePool": { "type": "number" },
+        "perKillReward": { "type": "number" },
+        "mapName": { "type": "string", "enum": ["Bermuda", "Purgatory", "Kalahari", "Alpine", "NexTerra"] },
+        "maxSlots": { "type": "number" },
+        "joinedSlots": { "type": "number" },
+        "startTime": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "status": { "type": "string", "enum": ["upcoming", "live", "completed", "cancelled"] },
+        "rules": { "type": "string", "maxLength": 1000 },
+        "bannerKey": { "type": "string", "enum": ["battle_royale", "clash_squad", "weekly_championship"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "mode", "gameType", "scheduleType", "entryType", "entryFee", "prizePool", "perKillReward", "mapName", "maxSlots", "joinedSlots", "startTime", "status", "rules", "bannerKey", "createdBy", "createdAt", "updatedAt"]
+    },
+    "RoomCredentials": {
+      "title": "RoomCredentials",
+      "description": "Protected custom room ID and password accessible only to joined players and admins.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "roomPassword": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "releaseNote": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "roomPassword", "releaseNote", "updatedAt"]
+    },
+    "TournamentEntry": {
+      "title": "TournamentEntry",
+      "description": "Player registration for a specific tournament.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tournamentTitle": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "ign": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "ffUid": { "type": "string", "minLength": 5, "maxLength": 16 },
+        "teamName": { "type": "string", "maxLength": 40 },
+        "slotNumber": { "type": "number" },
+        "entryFeePaid": { "type": "number" },
+        "status": { "type": "string", "enum": ["confirmed", "disqualified", "refunded"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "tournamentId", "tournamentTitle", "ign", "ffUid", "teamName", "slotNumber", "entryFeePaid", "status", "createdAt"]
+    },
+    "MatchResult": {
+      "title": "MatchResult",
+      "description": "Official tournament winner and payout placement record.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tournamentTitle": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "winnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "winnerIgn": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "rank": { "type": "number" },
+        "kills": { "type": "number" },
+        "prizeAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "tournamentTitle", "winnerUid", "winnerIgn", "rank", "kills", "prizeAmount", "createdAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Financial ledger record for deposits, withdrawals, entry fees, and prize payouts.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playerIgn": { "type": "string", "maxLength": 40 },
+        "type": { "type": "string", "enum": ["deposit", "withdrawal", "entry_fee", "prize_win", "admin_credit", "admin_debit", "refund"] },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "completed"] },
+        "reference": { "type": "string", "maxLength": 100 },
+        "upiId": { "type": "string", "maxLength": 80 },
+        "note": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "playerIgn", "type", "amount", "status", "reference", "upiId", "note", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "System or tournament notification targeted to all players or a single player.",
+      "type": "object",
+      "properties": {
+        "targetUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "category": { "type": "string", "enum": ["tournament", "room", "wallet", "system"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetUid", "title", "message", "category", "createdAt"]
+    },
+    "ComplaintTicket": {
+      "title": "ComplaintTicket",
+      "description": "Player match dispute, cheater report, or support ticket.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playerIgn": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "tournamentId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "enum": ["dispute", "cheater_report", "wallet", "account", "other"] },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "evidenceNote": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["open", "investigating", "resolved", "dismissed"] },
+        "adminReply": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "playerIgn", "tournamentId", "category", "subject", "description", "evidenceNote", "status", "adminReply", "createdAt", "updatedAt"]
+    },
+    "BannerItem": {
+      "title": "BannerItem",
+      "description": "Promotional banner displayed on the Player App home.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "subtitle": { "type": "string", "maxLength": 160 },
+        "imageKey": { "type": "string", "enum": ["battle_royale", "clash_squad", "weekly_championship"] },
+        "ctaText": { "type": "string", "minLength": 2, "maxLength": 30 },
+        "targetMode": { "type": "string", "maxLength": 40 },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "imageKey", "ctaText", "targetMode", "active", "sortOrder", "createdAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global platform configuration managed by Admins.",
+      "type": "object",
+      "properties": {
+        "platformName": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "maintenanceMode": { "type": "boolean" },
+        "minWithdrawal": { "type": "number" },
+        "minDeposit": { "type": "number" },
+        "supportEmail": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "supportWhatsapp": { "type": "string", "maxLength": 30 },
+        "antiCheatVersion": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "announcement": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platformName", "maintenanceMode", "minWithdrawal", "minDeposit", "supportEmail", "supportWhatsapp", "antiCheatVersion", "announcement", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users_public/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public player gaming profile for leaderboard and match rosters."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private PII and wallet balances strictly isolated to owner or admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin role registry."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Active and completed Free Fire tournaments."
+    },
+    "/tournaments/{tournamentId}/roomCredentials/{docId}": {
+      "schema": { "$ref": "#/entities/RoomCredentials" },
+      "description": "Protected room ID and password accessible only to joined players and admins."
+    },
+    "/entries/{entryId}": {
+      "schema": { "$ref": "#/entities/TournamentEntry" },
+      "description": "Tournament registrations keyed by {uid}_{tournamentId}."
+    },
+    "/match_results/{resultId}": {
+      "schema": { "$ref": "#/entities/MatchResult" },
+      "description": "Official match results and winner leaderboard entries."
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Player wallet ledger and withdrawal/deposit requests."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "System and tournament notifications."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/ComplaintTicket" },
+      "description": "Match disputes, cheater reports, and customer support tickets."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/BannerItem" },
+      "description": "Home carousel banners managed from Admin Panel."
+    },
+    "/app_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Global platform configuration."
+    }
+  }
+}

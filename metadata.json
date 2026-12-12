@@ -1,0 +1,6 @@
+{
+  "name": "GAME X BATTLE",
+  "description": "Pro Free Fire Esports Tournament Platform featuring Solo, Duo, Squad, Clash Squad & Battle Royale tournaments, protected Room ID & Password delivery, Wallet, Leaderboards, and a dedicated Admin Panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
